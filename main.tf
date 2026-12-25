@@ -1,4 +1,4 @@
-Terraform {
+terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -60,4 +60,3 @@ resource "azurerm_storage_account" "security_storage" {
   account_tier             = "Standard"
   account_replication_type = "LRS"
 }
-
