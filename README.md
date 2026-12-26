@@ -13,16 +13,23 @@ This lab provisions the core of an Azure monitoring environment in East US. The 
 | Sentinel onboarding | Connects Sentinel to the workspace |
 | Random integer and storage account | Generate a name for a separate storage destination |
 
-The configuration stops at provisioning. Log routing to storage, role assignments, data connectors, automation rules and a remote state backend require separate configuration.
+## Storage controls and optional telemetry
+
+[Storage configuration](main.tf) requires HTTPS and TLS 1.2, disables public access to nested items and enables 14 days of blob soft delete by default. This still permits authenticated access through the public endpoint.
+
+[Monitoring](monitoring.tf) targets the blob service. Set `enable_blob_logs=true` to send read, write and delete operations to Log Analytics in dedicated tables. Logging is off by default because ingestion can incur charges. The `recovery_days` input accepts integers from 1 to 365. No remote backend, role assignments or Sentinel automation rules are provisioned.
+
+[Plan tests](tests/storage.tftest.hcl) use mocked providers to check the defaults, an opt-in configuration and rejection of fractional days. These checks require Terraform 1.7 or newer and provider initialization. They do not deploy resources or demonstrate live ingestion.
 
 ## Review the configuration
 
 From the repository root with Terraform installed, run these local checks.
 
 ```sh
-terraform fmt -check
+terraform fmt -recursive -check
 terraform init -backend=false
 terraform validate
+terraform test
 ```
 
 For a deployment preview, authenticate to a dedicated Azure sandbox, confirm the subscription with `az account show`, then run `terraform plan`. Review the target resources and costs before applying. Keep local state and plan files private. For cleanup, review `terraform plan -destroy` against the same sandbox and state before removing lab resources.

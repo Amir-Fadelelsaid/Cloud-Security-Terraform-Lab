@@ -1,4 +1,5 @@
 terraform {
+  required_version = ">= 1.7, < 2.0"
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -54,9 +55,17 @@ resource "random_integer" "rand" {
 # Storage Account for Security Logs
 # --------------------------------
 resource "azurerm_storage_account" "security_storage" {
-  name                     = "cloudsocstorage${random_integer.rand.result}"
-  resource_group_name      = azurerm_resource_group.soc_lab.name
-  location                 = azurerm_resource_group.soc_lab.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
+  name                            = "cloudsocstorage${random_integer.rand.result}"
+  resource_group_name             = azurerm_resource_group.soc_lab.name
+  location                        = azurerm_resource_group.soc_lab.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  min_tls_version                 = "TLS1_2"
+  allow_nested_items_to_be_public = false
+  https_traffic_only_enabled      = true
+  blob_properties {
+    delete_retention_policy {
+      days = var.recovery_days
+    }
+  }
 }
