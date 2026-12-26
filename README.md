@@ -1,5 +1,7 @@
 # Azure SOC infrastructure with Terraform
 
+**[GitHub Actions verification](https://github.com/Amir-Fadelelsaid/Cloud-Security-Terraform-Lab/actions/runs/51882010923)** · Formatting and validation passed. All three mock plan tests passed. No Azure resources were deployed.
+
 [Configuration](main.tf) · [State inspection](Terraform) · [Sentinel onboarding](sentinel-enabled.png)
 
 This lab provisions the core of an Azure monitoring environment in East US. The workspace holds logs for 30 days. Microsoft Sentinel uses that workspace. A separate locally redundant storage account has a randomized name.
